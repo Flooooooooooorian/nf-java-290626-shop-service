@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class ShopService {
@@ -15,14 +16,18 @@ public class ShopService {
     public Order createOrder(List<String> productIds) {
         List<Product> productsToOrder = new ArrayList<>();
         for (String productId : productIds) {
-            Product productById = productRepository.getProductById(productId);
+            Optional<Product> optionalProduct = productRepository.getProductById(productId);
 
-            if (productById == null) {
+            if (optionalProduct.isEmpty()) {
                 System.out.println("Product: " + productId + " is not available!");
                 return null;
             }
 
-            productsToOrder.add(productById);
+            //if (optionalProduct.isPresent()) {
+                Product product = optionalProduct.get();
+            //}
+
+            productsToOrder.add(product);
         }
 
         Order newOrder = new Order(UUID.randomUUID().toString(), productsToOrder,OrderStatus.IN_PROGRESS);

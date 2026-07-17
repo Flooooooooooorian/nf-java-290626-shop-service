@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class ProductRepository {
 
@@ -26,13 +27,13 @@ public class ProductRepository {
         return allProducts;
     }
 
-    public Product getProductById(String id) {
+    public Optional<Product> getProductById(String id) {
         for (Product product : allProducts) {
             if (product.id().equals(id)) {
-                return product;
+                return Optional.of(product);
             }
         }
 
-        return null;
+        return Optional.empty();
     }
 }
