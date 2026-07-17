@@ -25,7 +25,7 @@ public class ShopService {
             productsToOrder.add(productById);
         }
 
-        Order newOrder = new Order(UUID.randomUUID().toString(), productsToOrder);
+        Order newOrder = new Order(UUID.randomUUID().toString(), productsToOrder,OrderStatus.IN_PROGRESS);
 
         orderRepository.addOrder(newOrder);
 
