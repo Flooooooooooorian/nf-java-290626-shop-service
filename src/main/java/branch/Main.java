@@ -3,6 +3,6 @@ package branch;
 public class Main {
 
     static void main() {
-        System.out.println("Branch A");
+        System.out.println("Branch AB");
     }
 }
