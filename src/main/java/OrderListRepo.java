@@ -19,7 +19,7 @@ public class OrderListRepo implements OrderRepository {
     @Override
     public void removeOrderById(String id) {
         for (Order order : this.orders) {
-            if (order.id().equals(id)) {
+            if (order.getId().equals(id)) {
                 this.orders.remove(order);
             }
         }
@@ -28,7 +28,7 @@ public class OrderListRepo implements OrderRepository {
     @Override
     public Order getOrderById(String id) {
         for (Order order : this.orders) {
-            if (order.id().equals(id)) {
+            if (order.getId().equals(id)) {
                 return order;
             }
         }

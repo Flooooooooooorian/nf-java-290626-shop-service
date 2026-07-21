@@ -15,7 +15,7 @@ public class OrderMapRepo implements OrderRepository {
 
     @Override
     public void addOrder(Order order) {
-        this.orders.put(order.id(), order);
+        this.orders.put(order.getId(), order);
     }
 
     @Override

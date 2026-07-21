@@ -1,8 +1,14 @@
+import lombok.*;
+
 import java.util.List;
 
-public record Order(
-        String id,
-        List<Product> products,
-        OrderStatus status
-) {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public final class Order {
+    private String id;
+    //@Setter
+    private List<Product> products;
+    private OrderStatus status;
 }
